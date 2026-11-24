@@ -1,0 +1,95 @@
+# Construye el APK de Android de Control Driver y lo publica en un Release del repo.
+#
+# - Se ejecuta al subir una etiqueta android-vX.Y.Z (o a mano desde la pestaña Actions).
+# - Con los secretos ANDROID_KEYSTORE_* (ver docs/android.md) genera un APK de release firmado;
+#   sin ellos genera un APK de depuración (sirve para probar, pero no actualiza uno de release).
+# - El shell carga la app desde https://driver-app.paulperez.dev (capacitor.config.ts): solo hace
+#   falta un APK nuevo cuando cambian plugins nativos, permisos o íconos.
+name: APK Android
+
+on:
+  push:
+    tags: ['android-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      VITE_API_URL: https://driver-api.paulperez.dev
+      ANDROID_VERSION_CODE: ${{ github.run_number }}
+      TIENE_FIRMA: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Dependencias y build web (respaldo empaquetado en el APK)
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Sincronizar Capacitor
+        run: npx cap sync android
+
+      - name: Versión
+        run: |
+          if [[ "$GITHUB_REF_NAME" == android-v* ]]; then
+            echo "ANDROID_VERSION_NAME=${GITHUB_REF_NAME#android-v}" >> "$GITHUB_ENV"
+          else
+            echo "ANDROID_VERSION_NAME=0.0.${{ github.run_number }}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Keystore
+        if: env.TIENE_FIRMA == 'true'
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/control-driver.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/control-driver.jks" >> "$GITHUB_ENV"
+
+      - name: APK de release (firmado)
+        if: env.TIENE_FIRMA == 'true'
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/control-driver-$ANDROID_VERSION_NAME.apk"
+
+      - name: APK de depuración (sin firma de release)
+        if: env.TIENE_FIRMA != 'true'
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/control-driver-$ANDROID_VERSION_NAME-debug.apk"
+
+      - name: Guardar APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: control-driver-apk
+          path: ${{ runner.temp }}/control-driver-*.apk
+
+      - name: Publicar Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ETIQUETA="${GITHUB_REF_NAME}"
+          if [[ "$ETIQUETA" != android-v* ]]; then ETIQUETA="android-build-${{ github.run_number }}"; fi
+          gh release create "$ETIQUETA" "$RUNNER_TEMP"/control-driver-*.apk \
+            --title "Control Driver Android $ANDROID_VERSION_NAME" \
+            --notes "APK de Control Driver. Descárgalo en el teléfono e instálalo (permite instalar apps de este origen)." \
+            --target "$GITHUB_SHA" ${{ env.TIENE_FIRMA != 'true' && '--prerelease' || '' }}

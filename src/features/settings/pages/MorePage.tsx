@@ -3,6 +3,9 @@
  * cierre de sesión.
  */
 import {
+  ArrowUpDown,
+  BarChart3,
+  Bell,
   CarFront,
   ChevronRight,
   CreditCard,
@@ -35,6 +38,25 @@ interface OpcionMenu {
 
 /** Secciones secundarias. Se irán habilitando según el roadmap (docs/10-roadmap.md). */
 const OPCIONES: OpcionMenu[] = [
+  {
+    etiqueta: 'Movimientos',
+    descripcion: 'Ingresos, gastos y transferencias',
+    icono: ArrowUpDown,
+    ruta: '/movimientos',
+    fase: 2,
+  },
+  {
+    etiqueta: 'Gasolina',
+    descripcion: 'Repostajes, rendimiento y costo por km',
+    icono: Fuel,
+    ruta: '/gasolina',
+    fase: 3,
+  },
+  { etiqueta: 'Viajes', descripcion: 'Tarifas, comisiones y distancias', icono: CarFront, ruta: '/viajes', fase: 3 },
+  { etiqueta: 'Mapa en vivo', descripcion: 'Tu posición durante la jornada', icono: MapIcon, ruta: '/mapa', fase: 3 },
+  { etiqueta: 'Deudas', descripcion: 'Pagos recurrentes hasta saldarlas', icono: CreditCard, ruta: '/deudas', fase: 4 },
+  { etiqueta: 'Reportes', descripcion: 'Ganancia por día, hora y km', icono: BarChart3, ruta: '/reportes', fase: 5 },
+  { etiqueta: 'Notificaciones', descripcion: 'Historial de avisos', icono: Bell, ruta: '/notificaciones', fase: 4 },
   { etiqueta: 'Cuentas', descripcion: 'Efectivo, banco y saldo de inDriver', icono: Wallet, ruta: '/cuentas', fase: 2 },
   {
     etiqueta: 'Categorías',
@@ -43,11 +65,13 @@ const OPCIONES: OpcionMenu[] = [
     ruta: '/ajustes/categorias',
     fase: 2,
   },
-  { etiqueta: 'Jornadas y viajes', descripcion: 'Modo trabajo con GPS', icono: CarFront, fase: 3 },
-  { etiqueta: 'Gasolina', descripcion: 'Repostajes, rendimiento y costo por km', icono: Fuel, fase: 3 },
-  { etiqueta: 'Mapa en vivo', descripcion: 'Tu posición durante la jornada', icono: MapIcon, fase: 3 },
-  { etiqueta: 'Deudas', descripcion: 'Pagos recurrentes hasta saldarlas', icono: CreditCard, fase: 4 },
-  { etiqueta: 'Ajustes', descripcion: 'Instalación y respaldos', icono: Settings, ruta: '/ajustes', fase: 1 },
+  {
+    etiqueta: 'Ajustes',
+    descripcion: 'Comisión, avisos, notificaciones y respaldos',
+    icono: Settings,
+    ruta: '/ajustes',
+    fase: 1,
+  },
 ];
 
 /**

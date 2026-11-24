@@ -18,6 +18,27 @@ export interface Dashboard {
   cashCents: number;
   /** Saldo de la billetera de inDriver. */
   platformWalletCents: number;
+  walletLowCents: number;
+  work: {
+    active: boolean;
+    shift: { clientId: string; startedAt: string; distanceM: number; tripsCount: number; faresCents: number } | null;
+    activeTrip: { clientId: string; startedAt: string } | null;
+  };
+  fuel: { hasVehicle: boolean; tankPercent: number | null; rangeKm: number | null; costPerKmCents: number };
+  debts: {
+    iOweCents: number;
+    activeCount: number;
+    setAsideTodayCents: number;
+    upcoming: {
+      id: number;
+      name: string;
+      dueDate: string;
+      installmentCents: number;
+      workDaysLeft: number;
+      dailyCents: number;
+    }[];
+  };
+  unreadNotifications: number;
   recentTransactions: Movimiento[];
 }
 

@@ -27,6 +27,12 @@ interface EstadoUi {
   /** Última cuenta usada; se recuerda en este dispositivo para el siguiente registro. */
   ultimaCuentaId: number | null;
 
+  /** Si la hoja de acciones rápidas (botón +) está abierta. */
+  accionesAbiertas: boolean;
+  /** Hoja global abierta desde las acciones rápidas. */
+  hojaGlobal: 'repostaje' | 'viaje-manual' | null;
+  setAccionesAbiertas: (abiertas: boolean) => void;
+  setHojaGlobal: (hoja: EstadoUi['hojaGlobal']) => void;
   /** Abre el alta rápida, opcionalmente con un tipo preseleccionado y valores precargados. */
   abrirAltaRapida: (tipo?: TipoMovimiento, precarga?: PrecargaAltaRapida) => void;
   /** Abre la hoja para editar un movimiento existente. */
@@ -41,12 +47,17 @@ export const useUiStore = create<EstadoUi>()(
   persist(
     (set) => ({
       altaRapidaAbierta: false,
+      accionesAbiertas: false,
+      hojaGlobal: null,
+      setAccionesAbiertas: (accionesAbiertas) => set({ accionesAbiertas }),
+      setHojaGlobal: (hojaGlobal) => set({ hojaGlobal, accionesAbiertas: false }),
       tipoAltaRapida: 'expense',
       precargaAltaRapida: null,
       movimientoEnEdicion: null,
       ultimaCuentaId: null,
       abrirAltaRapida: (tipo = 'expense', precarga) =>
         set({
+          accionesAbiertas: false,
           altaRapidaAbierta: true,
           tipoAltaRapida: tipo,
           precargaAltaRapida: precarga ?? null,

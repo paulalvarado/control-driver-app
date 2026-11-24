@@ -115,3 +115,69 @@
     animation: none;
   }
 }
+
+/* Marcador del vehículo en el mapa en vivo (components/map/MapaBase.tsx). */
+.marcador-vehiculo {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+.marcador-punto {
+  position: absolute;
+  inset: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-fondo);
+  border-radius: 9999px;
+  background: var(--color-acento);
+}
+.marcador-halo {
+  position: absolute;
+  inset: -10px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-acento) 30%, transparent);
+  animation: halo-pulso 1.8s var(--ease-salida) infinite;
+}
+@keyframes halo-pulso {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Punto "grabando" del modo trabajo. */
+@utility pulso-vivo {
+  animation: pulso-vivo 1.4s ease-in-out infinite;
+}
+@keyframes pulso-vivo {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marcador-halo,
+  .pulso-vivo {
+    animation: none;
+  }
+}
+
+/* Controles de MapLibre en tema oscuro. */
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--color-fondo) 70%, transparent);
+  color: var(--color-apagado);
+}
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  color: var(--color-texto-suave);
+}

@@ -6,7 +6,7 @@ import { api } from '@/lib/api-client';
 import { claves } from '@/lib/query-keys';
 
 /** Preferencias visibles de la app. */
-export interface Ajustes {
+export interface Ajustes extends AjustesAvisos {
   baseCurrency: string;
   /** Días de trabajo ISO: 1 = lunes … 7 = domingo. */
   workDays: number[];
@@ -70,4 +70,67 @@ export async function descargarArchivo(ruta: string, nombre: string) {
   enlace.click();
   enlace.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Avisos y notificaciones push
+// ---------------------------------------------------------------------------------------------
+
+/** Preferencias de avisos (parte de `GET /settings`). */
+export interface AjustesAvisos {
+  goalReminderTime: string;
+  debtReminderDays: number[];
+  walletLowCents: number;
+  fuelLowPercent: number;
+  quietHours: { enabled: boolean; start: string; end: string };
+  notificationTypes: Record<string, boolean>;
+}
+
+/** Dispositivo registrado para push. */
+export interface Dispositivo {
+  id: number;
+  label: string;
+  platform: 'web' | 'android';
+  active: boolean;
+  lastSeenAt: string;
+}
+
+/** Si la API tiene configurada la cuenta de servicio de Firebase. */
+export function useEstadoPush() {
+  return useQuery({
+    queryKey: [...claves.dispositivos, 'estado'],
+    queryFn: () => api.get<{ configured: boolean }>('/push/status'),
+  });
+}
+
+/** Dispositivos registrados para push. */
+export function useDispositivos() {
+  return useQuery({ queryKey: claves.dispositivos, queryFn: () => api.get<Dispositivo[]>('/push/devices') });
+}
+
+/** Pide permiso (tras un toque del usuario) y registra este dispositivo. */
+export function useActivarPush() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => (await import('@/lib/push')).registrarDispositivo(true),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: claves.dispositivos }),
+  });
+}
+
+/** Revoca un dispositivo. */
+export function useRevocarDispositivo() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => api.delete(`/push/devices/${id}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: claves.dispositivos }),
+  });
+}
+
+/** Envía una notificación de prueba a todos los dispositivos. */
+export function useProbarPush() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.post<{ ok: true; configured: boolean }>('/push/test'),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: claves.notificaciones }),
+  });
 }

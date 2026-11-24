@@ -67,3 +67,18 @@ export function useGuardarMetaMensual() {
     },
   });
 }
+
+/** Meta mensual sugerida: cuotas de deudas + promedio de gastos personales. */
+export interface MetaSugerida {
+  debtsCents: number;
+  personalAverageCents: number;
+  suggestedCents: number;
+}
+
+/** Meta sugerida para el mes. */
+export function useMetaSugerida() {
+  return useQuery({
+    queryKey: [...claves.metas, 'sugerida'],
+    queryFn: () => api.get<MetaSugerida>('/goals/suggestion'),
+  });
+}

@@ -19,7 +19,7 @@ import { centavosATexto } from '@/features/transactions/lib/amount-input';
 import { cn } from '@/lib/cn';
 import { hoyIso, mesLargo } from '@/lib/dates';
 import { textoACentavos } from '@/lib/money';
-import { useGuardarMetaMensual, useMetaMensual, useMetas } from '../api';
+import { useGuardarMetaMensual, useMetaMensual, useMetaSugerida, useMetas } from '../api';
 import { GoalRings } from '../components/GoalRings';
 
 /** Días de la semana ISO con su inicial. */
@@ -94,6 +94,7 @@ export function GoalsPage() {
 /** Formulario de la meta mensual. */
 function FormularioMeta({ mes }: { mes: string }) {
   const meta = useMetaMensual(mes);
+  const sugerida = useMetaSugerida();
   const guardar = useGuardarMetaMensual();
   const [texto, setTexto] = useState('');
   const [error, setError] = useState<string | undefined>();
@@ -132,6 +133,21 @@ function FormularioMeta({ mes }: { mes: string }) {
         />
         {meta.data?.inherited && (
           <p className="-mt-1 text-apagado text-xs">Viene del mes anterior. Guárdala para fijarla en este mes.</p>
+        )}
+        {!!sugerida.data?.suggestedCents && (
+          <button
+            type="button"
+            onClick={() => setTexto(centavosATexto(sugerida.data.suggestedCents))}
+            className="flex flex-col items-start gap-0.5 rounded-2xl border border-borde-fuerte bg-superficie px-4 py-3 text-left"
+          >
+            <span className="font-semibold text-sm">
+              Sugerida: <Money centavos={sugerida.data.suggestedCents} className="text-acento" />
+            </span>
+            <span className="text-apagado text-xs">
+              Cuotas de deudas <Money centavos={sugerida.data.debtsCents} /> + gastos personales promedio{' '}
+              <Money centavos={sugerida.data.personalAverageCents} />. Toca para usarla.
+            </span>
+          </button>
         )}
         <Button type="submit" tamano="lg" ancho cargando={guardar.isPending}>
           Guardar meta

@@ -15,8 +15,8 @@ import { indiceDeSeccion, SECCIONES, type SeccionNavegacion } from './navigation
  * Barra fija abajo, centrada y con ancho máximo para que en escritorio no se estire.
  */
 export function BottomNav() {
-  const abrirAltaRapida = useUiStore((s) => s.abrirAltaRapida);
-  const [inicio, movimientos, metas, mas] = SECCIONES;
+  const abrirAcciones = useUiStore((s) => s.setAccionesAbiertas);
+  const [inicio, jornada, metas, mas] = SECCIONES;
 
   return (
     <nav
@@ -25,12 +25,12 @@ export function BottomNav() {
     >
       <div className="pointer-events-auto flex h-[68px] w-full max-w-md items-center justify-around rounded-[26px] border border-borde-fuerte bg-superficie/95 px-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.5)] backdrop-blur-md">
         {inicio && <Pestana seccion={inicio} />}
-        {movimientos && <Pestana seccion={movimientos} />}
+        {jornada && <Pestana seccion={jornada} />}
 
         <m.button
           type="button"
-          aria-label="Nuevo movimiento"
-          onClick={() => abrirAltaRapida()}
+          aria-label="Registrar"
+          onClick={() => abrirAcciones(true)}
           whileTap={{ scale: 0.9 }}
           whileHover={{ scale: 1.05 }}
           transition={resorte.presion}

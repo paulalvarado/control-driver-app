@@ -2,7 +2,7 @@
  * Definición de las secciones de la barra inferior. El orden determina la dirección de la
  * transición entre pestañas (hacia la derecha o hacia la izquierda).
  */
-import { ArrowUpDown, Ellipsis, House, type LucideIcon, Target } from 'lucide-react';
+import { CarTaxiFront, Ellipsis, House, type LucideIcon, Target } from 'lucide-react';
 
 export interface SeccionNavegacion {
   ruta: string;
@@ -15,13 +15,13 @@ export interface SeccionNavegacion {
 /** Secciones principales. El botón "+" (alta rápida) va en el centro y no es una ruta. */
 export const SECCIONES: readonly SeccionNavegacion[] = [
   { ruta: '/', etiqueta: 'Inicio', icono: House },
-  { ruta: '/movimientos', etiqueta: 'Movimientos', icono: ArrowUpDown },
+  { ruta: '/jornada', etiqueta: 'Jornada', icono: CarTaxiFront, relacionadas: ['/viajes', '/mapa'] },
   { ruta: '/metas', etiqueta: 'Metas', icono: Target },
   {
     ruta: '/mas',
     etiqueta: 'Más',
     icono: Ellipsis,
-    relacionadas: ['/cuentas', '/ajustes'],
+    relacionadas: ['/movimientos', '/cuentas', '/ajustes', '/gasolina', '/deudas', '/reportes', '/notificaciones'],
   },
 ];
 

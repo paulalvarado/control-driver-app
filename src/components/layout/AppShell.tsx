@@ -1,11 +1,14 @@
 /**
  * Estructura de las pantallas autenticadas: contenido animado + barra inferior + hoja de
- * movimientos + avisos.
+ * movimientos + acciones rápidas + avisos, y los procesos sin interfaz (modo trabajo y push).
  */
 import { Toaster } from '@/components/ui/Toaster';
 import { TransactionSheet } from '@/features/transactions/components/TransactionSheet';
+import { WorkRuntime } from '@/features/work/components/WorkRuntime';
 import { AnimatedOutlet } from './AnimatedOutlet';
 import { BottomNav } from './BottomNav';
+import { PushListener } from './PushListener';
+import { QuickActions } from './QuickActions';
 
 /**
  * Contenedor móvil centrado (máx. 512 px). El padding inferior deja espacio a la barra flotante.
@@ -18,6 +21,9 @@ export function AppShell() {
       </main>
       <BottomNav />
       <TransactionSheet />
+      <QuickActions />
+      <WorkRuntime />
+      <PushListener />
       <Toaster />
     </div>
   );

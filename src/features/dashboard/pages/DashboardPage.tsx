@@ -3,7 +3,22 @@
  * gané de verdad hoy? y ¿cuánto tengo en efectivo y en la billetera de inDriver?
  * Los datos vienen de `GET /dashboard`.
  */
-import { ArrowDownLeft, ArrowUpRight, Banknote, Plus, Receipt, Smartphone, Target, Utensils } from 'lucide-react';
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  Banknote,
+  Bell,
+  CalendarClock,
+  CarTaxiFront,
+  ChevronRight,
+  Fuel,
+  Plus,
+  Power,
+  Receipt,
+  Smartphone,
+  Target,
+  Utensils,
+} from 'lucide-react';
 import { m } from 'motion/react';
 import { Link } from 'react-router';
 import { AnimatedMoney } from '@/components/motion/AnimatedMoney';
@@ -17,10 +32,13 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useCuentas } from '@/features/accounts/api';
 import { useSesion } from '@/features/auth/api';
+import { TankGauge } from '@/features/fuel/components/TankGauge';
 import { GoalRings } from '@/features/goals/components/GoalRings';
 import { TransactionRow } from '@/features/transactions/components/TransactionRow';
+import { useTrabajoStore } from '@/features/work/store';
 import { cn } from '@/lib/cn';
-import { fechaCorta, nombreMes, saludo } from '@/lib/dates';
+import { fechaCompacta, fechaCorta, nombreMes, saludo } from '@/lib/dates';
+import { formatearDistancia } from '@/lib/geo';
 import { useUiStore } from '@/stores/ui.store';
 import { type Dashboard, useDashboard } from '../api';
 
@@ -47,7 +65,24 @@ export function DashboardPage() {
           <p className="text-apagado text-xs">{fechaCorta()}</p>
           <h1 className="font-semibold">{saludo()}</h1>
         </div>
+        <Link
+          to="/notificaciones"
+          aria-label={
+            datos?.unreadNotifications ? `Notificaciones, ${datos.unreadNotifications} sin leer` : 'Notificaciones'
+          }
+          className="relative ml-auto flex size-11 items-center justify-center rounded-full border border-borde-fuerte bg-superficie"
+        >
+          <Bell className="size-5" aria-hidden="true" />
+          {!!datos?.unreadNotifications && (
+            <span className="absolute top-2 right-2.5 size-2.5 rounded-full border-2 border-superficie bg-gasto" />
+          )}
+        </Link>
       </m.header>
+
+      {/* Modo trabajo */}
+      <m.div variants={variantesElemento}>
+        <TarjetaTrabajo datos={datos} />
+      </m.div>
 
       {dashboard.isError && <ErrorState mensaje={dashboard.error.message} onReintentar={() => dashboard.refetch()} />}
 
@@ -114,6 +149,11 @@ export function DashboardPage() {
           </Button>
         )}
       </m.section>
+
+      {/* Tanque y deudas */}
+      <m.div variants={variantesElemento}>
+        <TanqueYDeudas datos={datos} />
+      </m.div>
 
       {/* Mes */}
       <m.div variants={variantesElemento}>
@@ -231,5 +271,90 @@ function ResumenMes({ datos }: { datos: Dashboard | undefined }) {
         </p>
       )}
     </section>
+  );
+}
+
+/** Acceso al modo trabajo: encendido (con km y viajes) o botón para ir a encenderlo. */
+function TarjetaTrabajo({ datos }: { datos: Dashboard | undefined }) {
+  const local = useTrabajoStore((s) => s.jornada);
+  const kmLocal = useTrabajoStore((s) => s.distanciaJornadaM);
+  const viajeLocal = useTrabajoStore((s) => s.viaje);
+  const activa = Boolean(local) || Boolean(datos?.work.active);
+  if (!activa) {
+    return (
+      <Link
+        to="/jornada"
+        className="flex items-center gap-3 rounded-[20px] border border-borde-fuerte bg-superficie px-4 py-3.5"
+      >
+        <span className="flex size-11 items-center justify-center rounded-2xl bg-acento text-acento-tinta">
+          <Power className="size-5" aria-hidden="true" />
+        </span>
+        <span className="flex-1">
+          <span className="block font-semibold">Encender modo trabajo</span>
+          <span className="block text-apagado text-xs">El GPS registra tus km solo mientras trabajas</span>
+        </span>
+        <ChevronRight className="size-4 text-apagado" aria-hidden="true" />
+      </Link>
+    );
+  }
+  const distancia = Math.max(kmLocal, datos?.work.shift?.distanceM ?? 0);
+  return (
+    <Link to="/jornada" className="flex items-center gap-3 rounded-[20px] bg-acento px-4 py-3.5 text-acento-tinta">
+      <span className="flex size-11 items-center justify-center rounded-2xl bg-acento-tinta text-acento">
+        <CarTaxiFront className="size-5" aria-hidden="true" />
+      </span>
+      <span className="flex-1">
+        <span className="flex items-center gap-2 font-bold">
+          <span className="pulso-vivo size-2 rounded-full bg-peligro" aria-hidden="true" />
+          {viajeLocal || datos?.work.activeTrip ? 'Viaje en curso' : 'Modo trabajo encendido'}
+        </span>
+        <span className="block font-medium text-xs">
+          {formatearDistancia(distancia)} · {datos?.work.shift?.tripsCount ?? 0} viajes
+        </span>
+      </span>
+      <ChevronRight className="size-4" aria-hidden="true" />
+    </Link>
+  );
+}
+
+/** Tanque estimado y lo que hay que apartar hoy para las deudas. */
+function TanqueYDeudas({ datos }: { datos: Dashboard | undefined }) {
+  if (!datos) return null;
+  const { fuel, debts } = datos;
+  if (!fuel.hasVehicle && debts.activeCount === 0) return null;
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      <Link to="/gasolina" className="flex items-center gap-3 rounded-[18px] border border-borde bg-superficie p-3.5">
+        <TankGauge porcentaje={fuel.tankPercent} className="h-16 w-8 rounded-xl" />
+        <span>
+          <span className="flex items-center gap-1 text-apagado text-xs">
+            <Fuel className="size-3.5" aria-hidden="true" /> Tanque
+          </span>
+          <span className="cifras block font-bold text-lg">
+            {fuel.tankPercent === null ? '—' : `${fuel.tankPercent} %`}
+          </span>
+          <span className="block text-[11px] text-apagado">
+            {fuel.hasVehicle ? (
+              <>
+                <Money centavos={fuel.costPerKmCents} /> por km
+              </>
+            ) : (
+              'Registra tu vehículo'
+            )}
+          </span>
+        </span>
+      </Link>
+      <Link to="/deudas" className="flex flex-col gap-1 rounded-[18px] border border-borde bg-superficie p-3.5">
+        <span className="flex items-center gap-1 text-apagado text-xs">
+          <CalendarClock className="size-3.5" aria-hidden="true" /> Apartar hoy
+        </span>
+        <AnimatedMoney centavos={debts.setAsideTodayCents} className="cifras font-bold text-lg" />
+        <span className="text-[11px] text-apagado">
+          {debts.upcoming[0]
+            ? `${debts.upcoming[0].name} · vence ${fechaCompacta(debts.upcoming[0].dueDate)}`
+            : 'Sin cuotas pendientes'}
+        </span>
+      </Link>
+    </div>
   );
 }

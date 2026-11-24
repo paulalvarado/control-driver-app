@@ -39,6 +39,55 @@ export const router = createBrowserRouter([
                   })),
               },
               {
+                path: 'jornada',
+                lazy: () => import('@/features/work/pages/WorkPage').then((m) => ({ Component: m.WorkPage })),
+              },
+              {
+                path: 'jornada/:clientId',
+                lazy: () =>
+                  import('@/features/work/pages/ShiftDetailPage').then((m) => ({ Component: m.ShiftDetailPage })),
+              },
+              {
+                path: 'viajes',
+                lazy: () => import('@/features/work/pages/TripsPage').then((m) => ({ Component: m.TripsPage })),
+              },
+              {
+                path: 'mapa',
+                lazy: () => import('@/features/work/pages/LiveMapPage').then((m) => ({ Component: m.LiveMapPage })),
+              },
+              {
+                path: 'gasolina',
+                lazy: () => import('@/features/fuel/pages/FuelPage').then((m) => ({ Component: m.FuelPage })),
+              },
+              {
+                path: 'deudas',
+                lazy: () => import('@/features/debts/pages/DebtsPage').then((m) => ({ Component: m.DebtsPage })),
+              },
+              {
+                path: 'deudas/nueva',
+                lazy: () => import('@/features/debts/pages/DebtFormPage').then((m) => ({ Component: m.DebtFormPage })),
+              },
+              {
+                path: 'deudas/:id',
+                lazy: () =>
+                  import('@/features/debts/pages/DebtDetailPage').then((m) => ({ Component: m.DebtDetailPage })),
+              },
+              {
+                path: 'deudas/:id/editar',
+                lazy: () => import('@/features/debts/pages/DebtFormPage').then((m) => ({ Component: m.DebtFormPage })),
+              },
+              {
+                path: 'reportes',
+                lazy: () => import('@/features/reports/pages/ReportsPage').then((m) => ({ Component: m.ReportsPage })),
+              },
+              {
+                path: 'notificaciones',
+                lazy: () =>
+                  import('@/features/notifications/pages/NotificationsPage').then((m) => ({
+                    Component: m.NotificationsPage,
+                  })),
+              },
+              {
                 path: 'metas',
                 lazy: () => import('@/features/goals/pages/GoalsPage').then((m) => ({ Component: m.GoalsPage })),
               },

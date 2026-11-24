@@ -33,6 +33,8 @@ export default defineConfig(({ mode }) => {
         injectRegister: false,
         injectManifest: {
           globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}'],
+          // MapLibre (~1 MB) se descarga solo al abrir un mapa; sin señal el mapa no sirve igual.
+          globIgnores: ['**/MapaBase-*.js', '**/MapaBase-*.css', '**/maplibre-gl-worker*'],
         },
         manifest: {
           name: 'Control Driver',
@@ -52,18 +54,25 @@ export default defineConfig(({ mode }) => {
             { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
           shortcuts: [
-            { name: 'Nuevo gasto', url: '/?nuevo=gasto', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
+            { name: 'Modo trabajo', url: '/jornada', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
           ],
         },
         devOptions: { enabled: true, type: 'module', navigateFallback: 'index.html' },
       }),
     ],
+    // MapLibre crea su worker con new URL(..., import.meta.url): el pre-empaquetado de Vite en
+    // desarrollo rompe esa URL, así que se excluye.
+    optimizeDeps: { exclude: ['maplibre-gl'] },
+    // Workers como módulos ES (el de MapLibre usa import).
+    worker: { format: 'es' },
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
     server: {
       port: 5173,
       strictPort: true,
+      // Accesible desde el teléfono en la red local (app Android en desarrollo).
+      host: true,
       proxy: {
         '/api': { target: env.VITE_DEV_API_PROXY || 'http://localhost:3000', changeOrigin: true },
       },

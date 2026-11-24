@@ -6,3 +6,6 @@ dev-dist
 docs
 *.log
 *.tsbuildinfo
+android
+assets
+.github
