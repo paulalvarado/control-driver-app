@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Financial Control">
+  <rect width="512" height="512" rx="112" fill="#0B0D12"/>
+  <rect x="56" y="56" width="400" height="400" rx="88" fill="#151923" stroke="#2A3044" stroke-width="8"/>
+  <path d="M136 336 L216 256 L272 304 L376 184" fill="none" stroke="#A3E635" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M312 184 H376 V248" fill="none" stroke="#A3E635" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

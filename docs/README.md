@@ -1,0 +1,36 @@
+# control-driver-app — documentación
+
+App de Control Driver: React + Vite + Tailwind + Motion, PWA con `vite-plugin-pwa` (`injectManifest`). Base copiada de `financial-control-app` (diseño B · Noche y sistema de animaciones). La documentación general está en [../../docs](../../docs/README.md).
+
+## Comandos (Node/npm de la PC)
+
+| Acción | Comando |
+|--------|---------|
+| Desarrollo (con la API en Docker en `:3000`) | `npm run dev` → http://localhost:5173 |
+| Pruebas (desde PowerShell) | `npm test` |
+| Tipos y lint | `npm run typecheck` · `npm run lint` |
+| Build | `npm run build` |
+
+## Variables del `.env`
+
+| Variable | Uso |
+|----------|-----|
+| `VITE_API_URL` | Vacío en desarrollo (proxy de Vite); `https://driver-api.paulperez.dev` en producción (build arg en Dokploy) |
+| `VITE_DEV_API_PROXY` | Destino del proxy `/api` en desarrollo |
+
+## Rutas
+
+| Ruta | Pantalla |
+|------|----------|
+| `/` | Inicio: anillos de metas, ganancia neta de hoy, efectivo, saldo inDriver, recarga rápida, mes y últimos movimientos |
+| `/movimientos` | Lista con filtros |
+| `/metas` | Anillos, meta del mes, días de trabajo y explicación del cálculo |
+| `/mas` | Menú (las secciones de fases futuras aparecen deshabilitadas) |
+| `/cuentas`, `/cuentas/:id` | Cuentas y arqueo de saldo |
+| `/ajustes`, `/ajustes/categorias` | Instalación, respaldos y categorías (ámbito trabajo/personal) |
+
+## Animaciones nuevas
+
+- `features/goals/components/GoalRings.tsx`: tres anillos SVG que crecen con `pathLength` y un spring escalonado; el centro cambia con `AnimatePresence` (falta hoy / día libre / meta cumplida); confeti y vibración al cumplir la meta del día; insignia de racha con "pop".
+- `components/motion/Confetti.tsx`: confeti ligero solo con transform y opacity.
+- En el alta rápida, las categorías del trabajo van primero y llevan un punto lima ("cuenta para tu ganancia").

@@ -1,0 +1,117 @@
+/*
+ * Estilos globales y tokens de diseño — Opción B · Noche.
+ * Los tokens de @theme generan utilidades de Tailwind (bg-superficie, text-apagado, font-display…).
+ * Regla: nada de colores sueltos en componentes; usar siempre estos tokens.
+ */
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  /* Tipografía: Inter para texto, Space Grotesk para cifras y títulos */
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+
+  /* Superficies */
+  --color-fondo: #0b0d12;
+  --color-superficie: #151923;
+  --color-superficie-2: #1d2230;
+  --color-borde: #232838;
+  --color-borde-fuerte: #2a3044;
+
+  /* Texto */
+  --color-texto: #f2f4f8;
+  --color-texto-suave: #c9d1de;
+  --color-apagado: #9aa3b5;
+
+  /* Semántica */
+  --color-acento: #a3e635; /* ingresos, acción principal */
+  --color-acento-tinta: #0b0d12; /* texto sobre el acento */
+  --color-gasto: #fb923c; /* gastos */
+  --color-alerta: #facc15; /* presupuestos en riesgo */
+  --color-peligro: #f87171; /* errores y acciones destructivas */
+  --color-peligro-suave: #fca5a5;
+
+  /* Series de gráficas (validadas con la guía de dataviz sobre el fondo oscuro: banda de
+     luminosidad, separación para daltonismo y contraste). Más profundas que los colores de
+     interfaz para que las marcas no deslumbren. */
+  --color-serie-ingreso: #199e70;
+  --color-serie-gasto: #d95926;
+  --color-serie-neutra: #3987e5;
+
+  /* Curvas de animación (las mismas que en components/motion/variants.ts) */
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-fondo);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply min-h-dvh bg-fondo font-sans text-texto antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  /* Foco visible accesible y consistente */
+  :focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  /*
+   * Campos de fecha: Chrome en Android centra el valor y le agrega margen interno, así que no
+   * quedaba alineado con el resto de campos. Se alinea a la izquierda como un input normal.
+   */
+  input[type="date"]::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
+  }
+  input[type="date"]::-webkit-datetime-edit {
+    padding: 0;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-acento) 35%, transparent);
+  }
+}
+
+@utility cifras {
+  /* Cifras de ancho fijo para que los montos no "bailen" al animarse */
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility pb-seguro {
+  /* Espacio inferior respetando la zona segura de iOS */
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@utility brillo {
+  /* Shimmer de los skeletons, hecho con CSS para no usar JS */
+  background: linear-gradient(
+    90deg,
+    var(--color-superficie) 0%,
+    var(--color-superficie-2) 50%,
+    var(--color-superficie) 100%
+  );
+  background-size: 200% 100%;
+  animation: brillo 1.4s ease-in-out infinite;
+}
+
+@keyframes brillo {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brillo {
+    animation: none;
+  }
+}
