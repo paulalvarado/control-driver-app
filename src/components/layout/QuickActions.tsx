@@ -13,6 +13,8 @@ import { useUiStore } from '@/stores/ui.store';
 import { variantesElemento, variantesEscalonadas } from '../motion/variants';
 
 interface Accion {
+  /** Identificador (para el tutorial del botón +). */
+  id: string;
   etiqueta: string;
   descripcion: string;
   icono: LucideIcon;
@@ -34,6 +36,7 @@ export function QuickActions() {
 
   const acciones: Accion[] = [
     {
+      id: 'gasto',
       etiqueta: 'Gasto',
       descripcion: 'Comida, mantenimiento, otros',
       icono: ArrowUpRight,
@@ -41,6 +44,7 @@ export function QuickActions() {
       alElegir: () => abrirAltaRapida('expense'),
     },
     {
+      id: 'gasolina',
       etiqueta: 'Gasolina',
       descripcion: 'Repostaje',
       icono: Fuel,
@@ -48,6 +52,7 @@ export function QuickActions() {
       alElegir: () => setHojaGlobal('repostaje'),
     },
     {
+      id: 'recarga',
       etiqueta: 'Recarga inDriver',
       descripcion: 'Pasar saldo a la billetera',
       icono: Smartphone,
@@ -55,6 +60,7 @@ export function QuickActions() {
       alElegir: () => abrirAltaRapida('transfer', { toAccountId: billetera?.id, description: 'Recarga inDriver' }),
     },
     {
+      id: 'viaje-manual',
       etiqueta: 'Viaje a mano',
       descripcion: 'Sin GPS',
       icono: CarTaxiFront,
@@ -62,6 +68,7 @@ export function QuickActions() {
       alElegir: () => setHojaGlobal('viaje-manual'),
     },
     {
+      id: 'ingreso',
       etiqueta: 'Ingreso',
       descripcion: 'Propinas, bonos, otros',
       icono: ArrowDownLeft,
@@ -81,7 +88,8 @@ export function QuickActions() {
         >
           {acciones.map((a, i) => (
             <m.li
-              key={a.etiqueta}
+              key={a.id}
+              data-tour={`accion-${a.id}`}
               variants={variantesElemento}
               className={i === acciones.length - 1 ? 'col-span-2' : ''}
             >

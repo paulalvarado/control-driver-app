@@ -68,7 +68,7 @@ export function ReportsPage() {
         </Link>
         <div className="flex items-center justify-between">
           <h1 className="font-bold font-display text-[28px]">Reportes</h1>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1" data-tour="reportes-mes">
             <button
               type="button"
               aria-label="Mes anterior"
@@ -96,7 +96,11 @@ export function ReportsPage() {
         <ListSkeleton />
       ) : (
         <>
-          <m.section variants={variantesElemento} className="rounded-3xl bg-acento p-5 text-acento-tinta">
+          <m.section
+            variants={variantesElemento}
+            className="rounded-3xl bg-acento p-5 text-acento-tinta"
+            data-tour="reportes-total"
+          >
             <p className="font-semibold text-xs">Ganancia neta del mes</p>
             <AnimatedMoney centavos={r.totals.netCents} className="cifras block font-bold text-[38px] leading-tight" />
             <p className="font-medium text-xs">
@@ -105,14 +109,14 @@ export function ReportsPage() {
             </p>
           </m.section>
 
-          <m.section variants={variantesElemento} className="flex flex-col gap-3">
+          <m.section variants={variantesElemento} className="flex flex-col gap-3" data-tour="reportes-dia">
             <SectionTitle>Por día</SectionTitle>
             <Card>
               <NetDailyChart dias={r.daily} />
             </Card>
           </m.section>
 
-          <m.section variants={variantesElemento} className="grid grid-cols-2 gap-3">
+          <m.section variants={variantesElemento} className="grid grid-cols-2 gap-3" data-tour="reportes-rendimiento">
             {(
               [
                 ['Por hora', r.performance.profitPerHourCents, 'dinero'],
@@ -141,7 +145,7 @@ export function ReportsPage() {
           </m.section>
 
           {mejorDia && (
-            <m.section variants={variantesElemento} className="flex flex-col gap-3">
+            <m.section variants={variantesElemento} className="flex flex-col gap-3" data-tour="reportes-semana">
               <SectionTitle>Promedio por día de la semana</SectionTitle>
               <Card
                 className="flex items-end justify-between gap-1.5"
@@ -175,7 +179,7 @@ export function ReportsPage() {
             </m.section>
           )}
 
-          <m.section variants={variantesElemento} className="flex flex-col gap-3">
+          <m.section variants={variantesElemento} className="flex flex-col gap-3" data-tour="reportes-categorias">
             <SectionTitle>Gastos por categoría</SectionTitle>
             <SegmentedControl
               etiqueta="Ámbito de los gastos"
@@ -195,7 +199,7 @@ export function ReportsPage() {
             </Card>
           </m.section>
 
-          <m.section variants={variantesElemento} className="grid grid-cols-2 gap-3">
+          <m.section variants={variantesElemento} className="grid grid-cols-2 gap-3" data-tour="reportes-billetera">
             <div className="rounded-2xl bg-superficie p-3.5">
               <p className="text-apagado text-xs">Recargas inDriver</p>
               <Money centavos={r.wallet.rechargesCents} className="cifras block font-bold text-lg" />
@@ -219,13 +223,13 @@ export function ReportsPage() {
           </m.section>
 
           {calor.length > 0 && (
-            <m.section variants={variantesElemento} className="flex flex-col gap-3">
+            <m.section variants={variantesElemento} className="flex flex-col gap-3" data-tour="reportes-calor">
               <SectionTitle>Dónde empiezan tus viajes</SectionTitle>
               <Mapa calor={calor} className="h-64" etiqueta="Mapa de calor de inicios de viaje" />
             </m.section>
           )}
 
-          <m.div variants={variantesElemento}>
+          <m.div variants={variantesElemento} data-tour="reportes-csv">
             <Button
               variante="secundario"
               ancho

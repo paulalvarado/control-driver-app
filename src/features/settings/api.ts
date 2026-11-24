@@ -12,6 +12,8 @@ export interface Ajustes extends AjustesAvisos {
   workDays: number[];
   /** Comisión de inDriver sugerida por viaje, en puntos básicos. */
   defaultCommissionBp: number;
+  /** Tutoriales guiados ya vistos (id@versión). */
+  tutorialsSeen: string[];
 }
 
 /** Preferencias. */

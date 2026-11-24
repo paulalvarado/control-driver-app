@@ -37,7 +37,7 @@ export function TransactionsPage() {
     <>
       <PageHeader titulo="Movimientos" subtitulo="Ingresos, gastos y transferencias" />
       <div className="mb-5 flex flex-col gap-3">
-        <label className="relative block">
+        <label className="relative block" data-tour="movimientos-buscar">
           <span className="sr-only">Buscar movimientos</span>
           <Search className="-translate-y-1/2 absolute top-1/2 left-4 size-4 text-apagado" aria-hidden="true" />
           <input
@@ -48,12 +48,16 @@ export function TransactionsPage() {
             className="h-12 w-full rounded-xl border border-borde-fuerte bg-superficie pr-4 pl-11 text-[15px] outline-none placeholder:text-apagado/70 focus:border-acento/70"
           />
         </label>
-        <SegmentedControl etiqueta="Filtrar por tipo" opciones={FILTROS_TIPO} valor={tipo} onChange={setTipo} />
+        <div data-tour="movimientos-filtro">
+          <SegmentedControl etiqueta="Filtrar por tipo" opciones={FILTROS_TIPO} valor={tipo} onChange={setTipo} />
+        </div>
       </div>
-      <TransactionList
-        filtros={{ type: tipo === 'todos' ? undefined : tipo, q: busqueda || undefined }}
-        textoVacio={hayFiltros ? 'No hay movimientos con esos filtros' : 'Aún no hay movimientos'}
-      />
+      <div data-tour="movimientos-lista">
+        <TransactionList
+          filtros={{ type: tipo === 'todos' ? undefined : tipo, q: busqueda || undefined }}
+          textoVacio={hayFiltros ? 'No hay movimientos con esos filtros' : 'Aún no hay movimientos'}
+        />
+      </div>
     </>
   );
 }

@@ -158,7 +158,12 @@ export function AccountDetailPage() {
         <Button variante="secundario" icono={<Pencil className="size-4" />} onClick={() => setEditando(true)}>
           Editar
         </Button>
-        <Button variante="secundario" icono={<Scale className="size-4" />} onClick={() => setAjustando(true)}>
+        <Button
+          data-tour="cuenta-ajustar"
+          variante="secundario"
+          icono={<Scale className="size-4" />}
+          onClick={() => setAjustando(true)}
+        >
           Ajustar saldo
         </Button>
         <Button

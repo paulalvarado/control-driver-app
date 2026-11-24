@@ -181,3 +181,141 @@
 .maplibregl-map .maplibregl-ctrl-attrib a {
   color: var(--color-texto-suave);
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Tutoriales guiados (driver.js) con el diseño B · Noche. Ver src/features/guide.
+ * ------------------------------------------------------------------------------------------- */
+.driver-popover.cd-guia {
+  max-width: min(340px, calc(100vw - 24px));
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: 22px;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  padding: 18px 18px 14px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  font-family: var(--font-sans);
+  animation: guia-entrada 0.28s var(--ease-rebote);
+}
+.driver-popover.cd-guia .driver-popover-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-texto);
+  padding-right: 22px;
+}
+.driver-popover.cd-guia .driver-popover-description {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-texto-suave);
+  max-height: 52dvh;
+  overflow-y: auto;
+}
+.driver-popover.cd-guia .driver-popover-description ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 2px;
+}
+.driver-popover.cd-guia .driver-popover-description p + p,
+.driver-popover.cd-guia .driver-popover-description p + ul,
+.driver-popover.cd-guia .driver-popover-description ul + p {
+  margin-top: 8px;
+}
+.driver-popover.cd-guia .driver-popover-description li {
+  position: relative;
+  padding-left: 14px;
+}
+.driver-popover.cd-guia .driver-popover-description li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-acento);
+}
+.driver-popover.cd-guia .driver-popover-description strong {
+  color: var(--color-texto);
+  font-weight: 600;
+}
+.cd-guia-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+  margin-top: 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  background: var(--color-fondo);
+}
+.driver-popover.cd-guia .driver-popover-footer {
+  margin-top: 14px;
+  gap: 8px;
+}
+.driver-popover.cd-guia .driver-popover-progress-text {
+  font-size: 12px;
+  color: var(--color-apagado);
+}
+.driver-popover.cd-guia .driver-popover-navigation-btns button {
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: none;
+  background: var(--color-superficie-2);
+  color: var(--color-texto);
+  transition: transform 0.15s var(--ease-salida);
+}
+.driver-popover.cd-guia .driver-popover-navigation-btns button:active {
+  transform: scale(0.95);
+}
+.driver-popover.cd-guia .driver-popover-navigation-btns .driver-popover-next-btn {
+  background: var(--color-acento);
+  color: var(--color-acento-tinta);
+}
+.driver-popover.cd-guia .driver-popover-close-btn {
+  color: var(--color-apagado);
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+}
+.driver-popover.cd-guia .driver-popover-close-btn:hover {
+  color: var(--color-texto);
+}
+.driver-popover.cd-guia .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: var(--color-superficie);
+}
+.driver-popover.cd-guia .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: var(--color-superficie);
+}
+.driver-popover.cd-guia .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: var(--color-superficie);
+}
+.driver-popover.cd-guia .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: var(--color-superficie);
+}
+/* El elemento resaltado queda por encima de la barra inferior flotante. */
+.driver-active .driver-active-element {
+  scroll-margin: 120px;
+}
+@keyframes guia-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .driver-popover.cd-guia {
+    animation: none;
+  }
+}

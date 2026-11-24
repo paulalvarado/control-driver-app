@@ -3,6 +3,7 @@
  * movimientos + acciones rápidas + avisos, y los procesos sin interfaz (modo trabajo y push).
  */
 import { Toaster } from '@/components/ui/Toaster';
+import { GuideRuntime } from '@/features/guide/components/GuideRuntime';
 import { TransactionSheet } from '@/features/transactions/components/TransactionSheet';
 import { WorkRuntime } from '@/features/work/components/WorkRuntime';
 import { AnimatedOutlet } from './AnimatedOutlet';
@@ -24,6 +25,7 @@ export function AppShell() {
       <QuickActions />
       <WorkRuntime />
       <PushListener />
+      <GuideRuntime />
       <Toaster />
     </div>
   );

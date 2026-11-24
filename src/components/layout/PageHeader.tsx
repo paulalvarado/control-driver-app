@@ -2,6 +2,7 @@
  * Encabezado estándar de las páginas: título, subtítulo opcional y acciones a la derecha.
  */
 import type { ReactNode } from 'react';
+import { BotonGuia } from '@/features/guide/components/BotonGuia';
 
 interface PageHeaderProps {
   titulo: string;
@@ -20,7 +21,10 @@ export function PageHeader({ titulo, subtitulo, acciones }: PageHeaderProps) {
         {subtitulo && <p className="text-apagado text-sm">{subtitulo}</p>}
         <h1 className="font-bold font-display text-[28px] leading-tight tracking-tight">{titulo}</h1>
       </div>
-      {acciones}
+      <div className="flex items-center gap-2">
+        {acciones}
+        <BotonGuia />
+      </div>
     </header>
   );
 }

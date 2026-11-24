@@ -88,6 +88,10 @@ export const router = createBrowserRouter([
                   })),
               },
               {
+                path: 'tutoriales',
+                lazy: () => import('@/features/guide/pages/GuidePage').then((m) => ({ Component: m.GuidePage })),
+              },
+              {
                 path: 'metas',
                 lazy: () => import('@/features/goals/pages/GoalsPage').then((m) => ({ Component: m.GoalsPage })),
               },

@@ -53,9 +53,7 @@ export default defineConfig(({ mode }) => {
             { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
             { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
-          shortcuts: [
-            { name: 'Modo trabajo', url: '/jornada', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
-          ],
+          shortcuts: [{ name: 'Modo trabajo', url: '/jornada', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] }],
         },
         devOptions: { enabled: true, type: 'module', navigateFallback: 'index.html' },
       }),

@@ -69,6 +69,7 @@ export function WorkPage() {
             <Link
               to="/mapa"
               aria-label="Mapa en vivo"
+              data-tour="jornada-mapa"
               className="flex size-11 items-center justify-center rounded-full border border-borde-fuerte bg-superficie"
             >
               <MapIcon className="size-5" aria-hidden="true" />
@@ -104,6 +105,7 @@ export function WorkPage() {
           variante="secundario"
           ancho
           icono={<PenLine className="size-4" aria-hidden="true" />}
+          data-tour="jornada-manual"
           onClick={() => setManual(true)}
         >
           Registrar un viaje a mano
@@ -148,6 +150,7 @@ function BotonEncender() {
               setEncendiendo(false);
             }
           }}
+          data-tour="jornada-encender"
           className="relative flex size-44 flex-col items-center justify-center gap-2 rounded-full bg-acento text-acento-tinta shadow-[0_0_0_10px_rgba(163,230,53,0.12)]"
         >
           <Power className="size-12" strokeWidth={2.5} aria-hidden="true" />
@@ -406,7 +409,7 @@ function HistorialJornadas() {
   const jornadas = useJornadas();
   const lista = (jornadas.data ?? []).filter((j) => !j.active);
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex flex-col gap-2" data-tour="jornada-historial">
       <SectionTitle
         accion={
           <Link to="/viajes" className="font-medium text-acento text-sm">

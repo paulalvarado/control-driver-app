@@ -49,6 +49,23 @@ App de Control Driver: React + Vite + Tailwind + Motion, PWA con `vite-plugin-pw
 
 App Android: ver [android.md](android.md).
 
+## Tutoriales guiados (`features/guide`)
+
+Mismo patrón que `bsolutionsco-app`: **driver.js** con estilo B · Noche (`.cd-guia` en `styles/index.css`).
+
+| Pieza | Qué hace |
+|-------|----------|
+| `tours.ts` | Contenido: un tutorial por pantalla (inicio, botón +, jornada, metas, gasolina, movimientos, cuentas y detalle, categorías, deudas y formulario, reportes, ajustes, avisos). Pasos sobre elementos con `data-tour="…"` o centrados con capturas de `public/guia/*.webp` |
+| `guide.ts` | Motor: abrir un tutorial, marcar visto (teléfono + cuenta en `settings.tutorials_seen`), reiniciar |
+| `components/GuideRuntime.tsx` | Abre solo el tutorial de la pantalla la primera vez (y el del botón + al abrirlo). Nunca con el modo trabajo encendido ni con una hoja abierta |
+| `components/BotonGuia.tsx` | Botón «?» en el encabezado de cada pantalla con tutorial (vive en `PageHeader`) |
+| `pages/GuidePage.tsx` | Centro de tutoriales (`/tutoriales`, en Más): lista, vistos y «Volver a mostrarlos todos» |
+
+Reglas:
+- Para resaltar algo nuevo: ponerle `data-tour="pantalla-elemento"` y agregar el paso con `en(…)`. `tours.test.ts` falla si un paso apunta a una marca que no existe.
+- Si una pantalla cambia, subir la `version` de su tutorial: se vuelve a abrir solo una vez.
+- Capturas nuevas: generarlas en viewport móvil, recortar a lo esencial y exportar a WebP de 480 px de ancho (no se precachean).
+
 ## Animaciones nuevas
 
 - `features/goals/components/GoalRings.tsx`: tres anillos SVG que crecen con `pathLength` y un spring escalonado; el centro cambia con `AnimatePresence` (falta hoy / día libre / meta cumplida); confeti y vibración al cumplir la meta del día; insignia de racha con "pop".

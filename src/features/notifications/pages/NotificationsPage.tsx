@@ -75,7 +75,7 @@ export function NotificationsPage() {
           descripcion="Aquí verás recordatorios de cuotas, recurrentes, presupuestos y resúmenes."
         />
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-2" data-tour="notificaciones-lista">
           <AnimatePresence initial={false}>
             {datos?.items.map((n) => {
               const { icono: Icono, color } = ICONOS[n.type] ?? ICONOS.test;

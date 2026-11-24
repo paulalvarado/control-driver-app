@@ -59,6 +59,7 @@ export function FuelPage() {
             c?.vehicle ? (
               <Button
                 variante="secundario"
+                data-tour="gasolina-vehiculo"
                 icono={<Settings2 className="size-4" />}
                 onClick={() => setEditandoVehiculo(true)}
               >
@@ -75,7 +76,7 @@ export function FuelPage() {
       {!c ? (
         <ListSkeleton />
       ) : !c.vehicle ? (
-        <m.div variants={variantesElemento}>
+        <m.div variants={variantesElemento} data-tour="gasolina-vehiculo">
           <EmptyState
             icono={Fuel}
             titulo="Registra tu vehículo"
@@ -85,7 +86,11 @@ export function FuelPage() {
         </m.div>
       ) : (
         <>
-          <m.section variants={variantesElemento} className="flex items-center gap-5 rounded-3xl bg-superficie p-5">
+          <m.section
+            variants={variantesElemento}
+            data-tour="gasolina-tanque"
+            className="flex items-center gap-5 rounded-3xl bg-superficie p-5"
+          >
             <TankGauge porcentaje={c.tank?.percent ?? null} />
             <div className="flex flex-1 flex-col gap-1">
               <p className="text-apagado text-xs">Tanque (estimado)</p>
@@ -99,6 +104,7 @@ export function FuelPage() {
               </p>
               <button
                 type="button"
+                data-tour="gasolina-ajustar"
                 onClick={() => setAjustando(true)}
                 className="self-start font-medium text-acento text-sm"
               >
@@ -107,7 +113,7 @@ export function FuelPage() {
             </div>
           </m.section>
 
-          <m.div variants={variantesElemento} className="grid grid-cols-3 gap-3">
+          <m.div variants={variantesElemento} className="grid grid-cols-3 gap-3" data-tour="gasolina-indicadores">
             <div className="rounded-2xl bg-superficie p-3.5">
               <p className="text-apagado text-xs">Rendimiento</p>
               <p className="cifras font-bold text-lg">{c.efficiency.kmPerGallon}</p>
@@ -133,7 +139,13 @@ export function FuelPage() {
           </m.div>
 
           <m.div variants={variantesElemento}>
-            <Button tamano="lg" ancho icono={<Plus className="size-5" />} onClick={() => setRepostando(true)}>
+            <Button
+              tamano="lg"
+              ancho
+              icono={<Plus className="size-5" />}
+              data-tour="gasolina-repostar"
+              onClick={() => setRepostando(true)}
+            >
               Registrar repostaje
             </Button>
           </m.div>
@@ -157,7 +169,7 @@ export function FuelPage() {
             </m.section>
           )}
 
-          <m.section variants={variantesElemento} className="flex flex-col gap-2">
+          <m.section variants={variantesElemento} className="flex flex-col gap-2" data-tour="gasolina-lista">
             <SectionTitle>Repostajes</SectionTitle>
             {c.refuels.length === 0 ? (
               <p className="text-apagado text-sm">Aún no hay repostajes.</p>

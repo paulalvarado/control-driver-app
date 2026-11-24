@@ -10,6 +10,7 @@ import {
   ChevronRight,
   CreditCard,
   Fuel,
+  GraduationCap,
   LogOut,
   type LucideIcon,
   Map as MapIcon,
@@ -38,6 +39,13 @@ interface OpcionMenu {
 
 /** Secciones secundarias. Se irán habilitando según el roadmap (docs/10-roadmap.md). */
 const OPCIONES: OpcionMenu[] = [
+  {
+    etiqueta: 'Tutoriales',
+    descripcion: 'Recorridos guiados de cada pantalla',
+    icono: GraduationCap,
+    ruta: '/tutoriales',
+    fase: 1,
+  },
   {
     etiqueta: 'Movimientos',
     descripcion: 'Ingresos, gastos y transferencias',

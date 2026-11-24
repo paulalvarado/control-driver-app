@@ -34,6 +34,7 @@ import { useCuentas } from '@/features/accounts/api';
 import { useSesion } from '@/features/auth/api';
 import { TankGauge } from '@/features/fuel/components/TankGauge';
 import { GoalRings } from '@/features/goals/components/GoalRings';
+import { BotonGuia } from '@/features/guide/components/BotonGuia';
 import { TransactionRow } from '@/features/transactions/components/TransactionRow';
 import { useTrabajoStore } from '@/features/work/store';
 import { cn } from '@/lib/cn';
@@ -65,12 +66,14 @@ export function DashboardPage() {
           <p className="text-apagado text-xs">{fechaCorta()}</p>
           <h1 className="font-semibold">{saludo()}</h1>
         </div>
+        <BotonGuia className="ml-auto" />
         <Link
           to="/notificaciones"
+          data-tour="inicio-campana"
           aria-label={
             datos?.unreadNotifications ? `Notificaciones, ${datos.unreadNotifications} sin leer` : 'Notificaciones'
           }
-          className="relative ml-auto flex size-11 items-center justify-center rounded-full border border-borde-fuerte bg-superficie"
+          className="relative flex size-11 items-center justify-center rounded-full border border-borde-fuerte bg-superficie"
         >
           <Bell className="size-5" aria-hidden="true" />
           {!!datos?.unreadNotifications && (
@@ -80,14 +83,14 @@ export function DashboardPage() {
       </m.header>
 
       {/* Modo trabajo */}
-      <m.div variants={variantesElemento}>
+      <m.div variants={variantesElemento} data-tour="inicio-trabajo">
         <TarjetaTrabajo datos={datos} />
       </m.div>
 
       {dashboard.isError && <ErrorState mensaje={dashboard.error.message} onReintentar={() => dashboard.refetch()} />}
 
       {/* Anillos de metas */}
-      <m.section variants={variantesElemento} aria-label="Metas">
+      <m.section variants={variantesElemento} aria-label="Metas" data-tour="inicio-anillos">
         {datos ? (
           <>
             <GoalRings metas={datos.goals} />
@@ -106,12 +109,17 @@ export function DashboardPage() {
       </m.section>
 
       {/* Ganancia de hoy */}
-      <m.div variants={variantesElemento}>
+      <m.div variants={variantesElemento} data-tour="inicio-ganancia">
         <GananciaHoy datos={datos} />
       </m.div>
 
       {/* Saldos y accesos rápidos */}
-      <m.section variants={variantesElemento} className="grid grid-cols-2 gap-3" aria-label="Saldos">
+      <m.section
+        variants={variantesElemento}
+        className="grid grid-cols-2 gap-3"
+        aria-label="Saldos"
+        data-tour="inicio-saldos"
+      >
         <Link to="/cuentas" className="flex flex-col gap-1 rounded-[18px] border border-borde bg-superficie p-3.5">
           <span className="flex items-center gap-1.5 text-apagado text-xs">
             <Banknote className="size-3.5" aria-hidden="true" /> Efectivo
@@ -142,6 +150,7 @@ export function DashboardPage() {
           <Button
             variante="secundario"
             className="col-span-2"
+            data-tour="inicio-recarga"
             icono={<Plus className="size-4" aria-hidden="true" />}
             onClick={() => abrirAltaRapida('transfer', { toAccountId: billetera.id, description: 'Recarga inDriver' })}
           >
@@ -156,12 +165,12 @@ export function DashboardPage() {
       </m.div>
 
       {/* Mes */}
-      <m.div variants={variantesElemento}>
+      <m.div variants={variantesElemento} data-tour="inicio-mes">
         <ResumenMes datos={datos} />
       </m.div>
 
       {/* Últimos movimientos */}
-      <m.section variants={variantesElemento} className="flex flex-col gap-2">
+      <m.section variants={variantesElemento} className="flex flex-col gap-2" data-tour="inicio-movimientos">
         <SectionTitle
           accion={
             <Link to="/movimientos" className="font-medium text-acento text-sm">
@@ -323,7 +332,7 @@ function TanqueYDeudas({ datos }: { datos: Dashboard | undefined }) {
   const { fuel, debts } = datos;
   if (!fuel.hasVehicle && debts.activeCount === 0) return null;
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-2 gap-3" data-tour="inicio-tanque">
       <Link to="/gasolina" className="flex items-center gap-3 rounded-[18px] border border-borde bg-superficie p-3.5">
         <TankGauge porcentaje={fuel.tankPercent} className="h-16 w-8 rounded-xl" />
         <span>

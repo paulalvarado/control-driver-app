@@ -21,7 +21,16 @@ export const SECCIONES: readonly SeccionNavegacion[] = [
     ruta: '/mas',
     etiqueta: 'Más',
     icono: Ellipsis,
-    relacionadas: ['/movimientos', '/cuentas', '/ajustes', '/gasolina', '/deudas', '/reportes', '/notificaciones'],
+    relacionadas: [
+      '/movimientos',
+      '/cuentas',
+      '/ajustes',
+      '/gasolina',
+      '/deudas',
+      '/reportes',
+      '/notificaciones',
+      '/tutoriales',
+    ],
   },
 ];
 

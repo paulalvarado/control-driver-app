@@ -55,12 +55,14 @@ export function CategoriesPage() {
       <PageHeader
         titulo="Categorías"
         acciones={
-          <Button icono={<Plus className="size-4" />} onClick={() => setEditando('nueva')}>
+          <Button data-tour="categorias-nueva" icono={<Plus className="size-4" />} onClick={() => setEditando('nueva')}>
             Nueva
           </Button>
         }
       />
-      <SegmentedControl etiqueta="Tipo" opciones={TIPOS} valor={tipo} onChange={setTipo} />
+      <div data-tour="categorias-tipo">
+        <SegmentedControl etiqueta="Tipo" opciones={TIPOS} valor={tipo} onChange={setTipo} />
+      </div>
 
       <div className="mt-5">
         {categorias.isPending ? (
@@ -68,7 +70,7 @@ export function CategoriesPage() {
         ) : categorias.isError ? (
           <ErrorState mensaje={categorias.error.message} onReintentar={() => categorias.refetch()} />
         ) : (
-          <ul className="flex flex-col">
+          <ul className="flex flex-col" data-tour="categorias-lista">
             {lista.map((c) => (
               <li key={c.id}>
                 <button

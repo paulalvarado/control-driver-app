@@ -81,7 +81,7 @@ export function SettingsPage() {
 
         {a && (
           <>
-            <section className="flex flex-col gap-3">
+            <section className="flex flex-col gap-3" data-tour="ajustes-avisos">
               <SectionTitle>Avisos</SectionTitle>
               <Card className="flex flex-col divide-y divide-borde p-0">
                 {TIPOS_AVISO.map((t) => (
@@ -99,7 +99,7 @@ export function SettingsPage() {
           </>
         )}
 
-        <section className="flex flex-col gap-3">
+        <section className="flex flex-col gap-3" data-tour="ajustes-datos">
           <SectionTitle>Datos</SectionTitle>
           <Card className="flex flex-col divide-y divide-borde p-0">
             <EnlaceAjuste
@@ -167,7 +167,7 @@ function SeccionTrabajo({ ajustes, onCambiar }: { ajustes: Ajustes; onCambiar: A
   const [porcentaje, setPorcentaje] = useState(String(ajustes.defaultCommissionBp / 100));
   useEffect(() => setPorcentaje(String(ajustes.defaultCommissionBp / 100)), [ajustes.defaultCommissionBp]);
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-3" data-tour="ajustes-trabajo">
       <SectionTitle>Trabajo</SectionTitle>
       <Card className="flex flex-col gap-2">
         <Input
@@ -193,7 +193,7 @@ function SeccionTrabajo({ ajustes, onCambiar }: { ajustes: Ajustes; onCambiar: A
 function SeccionUmbrales({ ajustes, onCambiar }: { ajustes: Ajustes; onCambiar: AlCambiar }) {
   const [saldo, setSaldo] = useState(centavosATexto(ajustes.walletLowCents));
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-3" data-tour="ajustes-cuando">
       <SectionTitle>Cuándo avisar</SectionTitle>
       <Card className="grid grid-cols-2 gap-3">
         <Input
@@ -268,7 +268,7 @@ function SeccionPush() {
   }, []);
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-3" data-tour="ajustes-push">
       <SectionTitle>Notificaciones</SectionTitle>
       <Card className="flex flex-col gap-3">
         {estado.data && !estado.data.configured && (
@@ -335,7 +335,7 @@ function SeccionRespaldos() {
   const crear = useCrearRespaldo();
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-3" data-tour="ajustes-respaldos">
       <SectionTitle>Respaldos</SectionTitle>
       <Card className="flex flex-col gap-3">
         <div className="flex items-start gap-3">

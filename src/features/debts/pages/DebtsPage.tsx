@@ -45,13 +45,16 @@ export function DebtsPage() {
         acciones={
           <Link
             to="/deudas/nueva"
+            data-tour="deudas-nueva"
             className="inline-flex h-11 items-center gap-2 rounded-xl bg-acento px-4 font-semibold text-acento-tinta text-sm"
           >
             <Plus className="size-4" aria-hidden="true" /> Nueva
           </Link>
         }
       />
-      <SegmentedControl etiqueta="Tipo de deuda" opciones={DIRECCIONES} valor={direccion} onChange={setDireccion} />
+      <div data-tour="deudas-tipo">
+        <SegmentedControl etiqueta="Tipo de deuda" opciones={DIRECCIONES} valor={direccion} onChange={setDireccion} />
+      </div>
 
       {deudas.isPending ? (
         <div className="mt-6">
@@ -68,6 +71,7 @@ export function DebtsPage() {
           initial="inicial"
           animate="visible"
           className="mt-6 flex flex-col gap-3"
+          data-tour="deudas-lista"
         >
           <m.div variants={variantesElemento} className="mb-1">
             <p className="text-apagado text-sm">{direccion === 'i_owe' ? 'Total que debes' : 'Total que te deben'}</p>

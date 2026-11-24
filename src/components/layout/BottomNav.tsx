@@ -30,6 +30,7 @@ export function BottomNav() {
         <m.button
           type="button"
           aria-label="Registrar"
+          data-tour="nav-registrar"
           onClick={() => abrirAcciones(true)}
           whileTap={{ scale: 0.9 }}
           whileHover={{ scale: 1.05 }}
@@ -59,6 +60,7 @@ function Pestana({ seccion }: { seccion: SeccionNavegacion }) {
   return (
     <Link
       to={seccion.ruta}
+      data-tour={`nav-${seccion.ruta === '/' ? 'inicio' : seccion.ruta.slice(1)}`}
       aria-label={seccion.etiqueta}
       aria-current={activa ? 'page' : undefined}
       title={seccion.etiqueta}

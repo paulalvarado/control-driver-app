@@ -32,7 +32,11 @@ export function AccountsPage() {
         titulo="Cuentas"
         subtitulo="Dónde está tu dinero"
         acciones={
-          <Button icono={<Plus className="size-4" />} onClick={() => setFormularioAbierto(true)}>
+          <Button
+            data-tour="cuentas-nueva"
+            icono={<Plus className="size-4" />}
+            onClick={() => setFormularioAbierto(true)}
+          >
             Nueva
           </Button>
         }
@@ -50,7 +54,13 @@ export function AccountsPage() {
           accion={<Button onClick={() => setFormularioAbierto(true)}>Crear cuenta</Button>}
         />
       ) : (
-        <m.div variants={variantesEscalonadas} initial="inicial" animate="visible" className="flex flex-col gap-3">
+        <m.div
+          variants={variantesEscalonadas}
+          initial="inicial"
+          animate="visible"
+          className="flex flex-col gap-3"
+          data-tour="cuentas-lista"
+        >
           <m.div variants={variantesElemento} className="mb-2">
             <p className="text-apagado text-sm">Total disponible</p>
             <AnimatedMoney centavos={total} className="cifras font-bold text-4xl tracking-tight" />

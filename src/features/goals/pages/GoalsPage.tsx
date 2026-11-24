@@ -48,12 +48,12 @@ export function GoalsPage() {
 
       {metas.isError && <ErrorState mensaje={metas.error.message} onReintentar={() => metas.refetch()} />}
 
-      <m.div variants={variantesElemento}>
+      <m.div variants={variantesElemento} data-tour="metas-anillos">
         {metas.data ? <GoalRings metas={metas.data} /> : <Skeleton className="mx-auto size-[232px] rounded-full" />}
       </m.div>
 
       {metas.data?.hasGoal && metas.data.isWorkDay && (
-        <m.p variants={variantesElemento} className="-mt-3 text-center text-apagado text-sm">
+        <m.p variants={variantesElemento} data-tour="metas-base" className="-mt-3 text-center text-apagado text-sm">
           Meta base del día <Money centavos={metas.data.day.baseCents} className="font-medium text-texto-suave" /> ·
           quedan {metas.data.month.remainingWorkDays} días de trabajo en el mes
         </m.p>
@@ -68,7 +68,7 @@ export function GoalsPage() {
       </m.div>
 
       <m.div variants={variantesElemento}>
-        <Card className="flex gap-3">
+        <Card className="flex gap-3" data-tour="metas-explicacion">
           <Info className="mt-0.5 size-5 shrink-0 text-apagado" aria-hidden="true" />
           <div className="flex flex-col gap-2 text-apagado text-sm">
             <p>
@@ -122,7 +122,7 @@ function FormularioMeta({ mes }: { mes: string }) {
   };
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-3" data-tour="metas-formulario">
       <SectionTitle>Meta de {mesLargo(mes)}</SectionTitle>
       <form onSubmit={alEnviar} className="flex flex-col gap-3">
         <MoneyField
@@ -171,7 +171,7 @@ function DiasDeTrabajo() {
   };
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-3" data-tour="metas-dias">
       <SectionTitle>Días de trabajo</SectionTitle>
       <p className="-mt-1 flex items-center gap-1.5 text-apagado text-sm">
         <CalendarDays className="size-4" aria-hidden="true" /> La meta del mes se reparte entre estos días.
