@@ -12,10 +12,18 @@
 import 'driver.js/dist/driver.css';
 import { type Driver, driver } from 'driver.js';
 import { api } from '@/lib/api-client';
+import { USUARIO_ANTERIOR, usuarioDelDispositivo } from '@/lib/usuario-dispositivo';
 import { TOURS, type Tour } from './tours';
 
-/** Clave local de los tutoriales vistos (espejo de la cuenta, sirve sin conexión). */
-const CLAVE_LOCAL = 'cd-tutoriales-vistos';
+/**
+ * Clave local de los tutoriales vistos (espejo de la cuenta, sirve sin conexión). Es por usuario:
+ * en un teléfono compartido cada cuenta ve sus tutoriales. El usuario 1 conserva la clave de
+ * antes del multiusuario.
+ */
+function claveLocal() {
+  const uid = usuarioDelDispositivo();
+  return uid === USUARIO_ANTERIOR ? 'cd-tutoriales-vistos' : `cd-tutoriales-vistos:${uid}`;
+}
 
 let activo: Driver | null = null;
 
@@ -25,7 +33,7 @@ export const claveTour = (tour: Pick<Tour, 'id' | 'version'>) => `${tour.id}@${t
 /** Tutoriales vistos en este teléfono. */
 export function vistosLocales(): string[] {
   try {
-    return JSON.parse(localStorage.getItem(CLAVE_LOCAL) ?? '[]') as string[];
+    return JSON.parse(localStorage.getItem(claveLocal()) ?? '[]') as string[];
   } catch {
     return [];
   }
@@ -34,7 +42,7 @@ export function vistosLocales(): string[] {
 /** Guarda la lista local. */
 function guardarLocal(lista: string[]) {
   try {
-    localStorage.setItem(CLAVE_LOCAL, JSON.stringify([...new Set(lista)]));
+    localStorage.setItem(claveLocal(), JSON.stringify([...new Set(lista)]));
   } catch {
     // Sin almacenamiento: no se insiste.
   }

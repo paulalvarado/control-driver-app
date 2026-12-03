@@ -20,6 +20,10 @@ export const router = createBrowserRouter([
         lazy: () => import('@/features/auth/pages/LoginPage').then((m) => ({ Component: m.LoginPage })),
       },
       {
+        path: '/registro',
+        lazy: () => import('@/features/auth/pages/RegisterPage').then((m) => ({ Component: m.RegisterPage })),
+      },
+      {
         // Todas las pantallas privadas pasan por RequireAuth y comparten el AppShell.
         Component: RequireAuth,
         children: [
@@ -116,6 +120,14 @@ export const router = createBrowserRouter([
                 path: 'ajustes',
                 lazy: () =>
                   import('@/features/settings/pages/SettingsPage').then((m) => ({ Component: m.SettingsPage })),
+              },
+              {
+                path: 'cuenta',
+                lazy: () => import('@/features/account/pages/AccountPage').then((m) => ({ Component: m.AccountPage })),
+              },
+              {
+                path: 'conductores',
+                lazy: () => import('@/features/admin/pages/DriversPage').then((m) => ({ Component: m.DriversPage })),
               },
               {
                 path: 'mas',

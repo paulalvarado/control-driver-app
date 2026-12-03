@@ -95,6 +95,16 @@ async function detenerRastreo() {
   await funcion?.().catch(() => undefined);
 }
 
+/**
+ * Al entrar otra cuenta en el teléfono: detiene el GPS y olvida la jornada local, sin encolar su
+ * cierre (lo pendiente queda en la cola con su dueño y se envía cuando vuelva a entrar).
+ */
+export async function soltarModoTrabajoLocal() {
+  await detenerRastreo();
+  useTrabajoStore.getState().terminarJornada();
+  useTrabajoStore.getState().setPendientes(await pendientes());
+}
+
 /** Pide permiso de notificaciones en Android 13+ (lo necesita la notificación fija del GPS). */
 async function pedirPermisoNotificaciones() {
   if (!esNativo()) return;

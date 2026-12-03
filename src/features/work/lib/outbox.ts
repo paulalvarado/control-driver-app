@@ -8,13 +8,19 @@
  *   no se duplica nada.
  * - Error de red o 5xx → se deja en la cola y se reintenta. 401 → se espera a que haya sesión.
  *   Otros 4xx → la operación es inválida y se descarta (para no bloquear la cola).
+ * - Cada elemento lleva el usuario que lo generó (`uid`): solo se envía con la sesión de ese
+ *   usuario. Si en el teléfono entra otra cuenta, lo pendiente espera a que vuelva su dueño
+ *   (no se manda a nombre de otro). Lo encolado antes del multiusuario es del usuario 1.
  */
 import { createStore, get, set } from 'idb-keyval';
 import { enviarApi } from '@/lib/plataforma';
+import { USUARIO_ANTERIOR, usuarioDelDispositivo } from '@/lib/usuario-dispositivo';
 
 /** Operación pendiente. */
 export interface OperacionPendiente {
   id: string;
+  /** Usuario que la generó (falta en lo encolado antes del multiusuario). */
+  uid?: number;
   metodo: 'POST' | 'PATCH';
   ruta: string;
   cuerpo: unknown;
@@ -22,6 +28,8 @@ export interface OperacionPendiente {
 
 /** Punto GPS pendiente (forma que espera la API). */
 export interface PuntoPendiente {
+  /** Usuario que lo generó (falta en lo encolado antes del multiusuario). */
+  uid?: number;
   clientId: string;
   recordedAt: string;
   latE7: number;
@@ -48,28 +56,32 @@ function enSerie<T>(tarea: () => Promise<T>): Promise<T> {
 const leerOps = async () => (await get<OperacionPendiente[]>('ops', almacen)) ?? [];
 const leerPuntos = async () => (await get<PuntoPendiente[]>('puntos', almacen)) ?? [];
 
+/** true si el elemento es del usuario indicado. */
+const esDe = (uid: number) => (e: { uid?: number }) => (e.uid ?? USUARIO_ANTERIOR) === uid;
+
 /** Agrega una operación al final de la cola. */
-export function encolarOperacion(op: Omit<OperacionPendiente, 'id'>) {
+export function encolarOperacion(op: Omit<OperacionPendiente, 'id' | 'uid'>) {
   return enSerie(async () => {
     const ops = await leerOps();
-    ops.push({ ...op, id: crypto.randomUUID() });
+    ops.push({ ...op, id: crypto.randomUUID(), uid: usuarioDelDispositivo() });
     await set('ops', ops, almacen);
   });
 }
 
 /** Agrega un punto GPS a la cola. */
-export function encolarPunto(punto: PuntoPendiente) {
+export function encolarPunto(punto: Omit<PuntoPendiente, 'uid'>) {
   return enSerie(async () => {
     const puntos = await leerPuntos();
-    puntos.push(punto);
+    puntos.push({ ...punto, uid: usuarioDelDispositivo() });
     await set('puntos', puntos, almacen);
   });
 }
 
-/** Cantidad de elementos pendientes de enviar. */
+/** Cantidad de elementos pendientes de enviar del usuario actual del teléfono. */
 export async function pendientes() {
+  const deUsuario = esDe(usuarioDelDispositivo());
   const [ops, puntos] = await Promise.all([leerOps(), leerPuntos()]);
-  return ops.length + puntos.length;
+  return ops.filter(deUsuario).length + puntos.filter(deUsuario).length;
 }
 
 /** Resultado de un intento de envío. */
@@ -86,17 +98,19 @@ function clasificar(status: number): Resultado {
 let procesando = false;
 
 /**
- * Envía todo lo pendiente. Si ya hay un envío en curso, no hace nada.
+ * Envía todo lo pendiente del usuario actual del teléfono. Si ya hay un envío en curso, no hace
+ * nada.
  *
- * @returns true si la cola quedó vacía.
+ * @returns true si la cola de ese usuario quedó vacía.
  */
 export async function procesarCola(): Promise<boolean> {
   if (procesando) return false;
   procesando = true;
+  const deUsuario = esDe(usuarioDelDispositivo());
   try {
     // 1. Operaciones, en orden.
     for (;;) {
-      const op = (await leerOps())[0];
+      const op = (await leerOps()).find(deUsuario);
       if (!op) break;
       let resultado: Resultado;
       try {
@@ -117,11 +131,12 @@ export async function procesarCola(): Promise<boolean> {
 
     // 2. Puntos, por lotes.
     for (;;) {
-      const lote = (await leerPuntos()).slice(0, LOTE_MAXIMO);
+      const lote = (await leerPuntos()).filter(deUsuario).slice(0, LOTE_MAXIMO);
       if (lote.length === 0) break;
       let resultado: Resultado;
       try {
-        resultado = clasificar((await enviarApi('POST', '/work/locations/batch', { points: lote })).status);
+        const puntos = lote.map(({ uid: _uid, ...punto }) => punto);
+        resultado = clasificar((await enviarApi('POST', '/work/locations/batch', { points: puntos })).status);
       } catch {
         resultado = 'reintentar';
       }

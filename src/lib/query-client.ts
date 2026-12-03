@@ -18,12 +18,15 @@ function debeReintentar(intentos: number, error: unknown): boolean {
 
 /**
  * Crea el QueryClient de la app. Si cualquier consulta o mutación recibe 401, se marca la
- * sesión como cerrada y RequireAuth envía al usuario al login.
+ * sesión como cerrada y RequireAuth envía al usuario al login. Si recibe 403 por contraseña
+ * temporal, se vuelve a pedir la sesión y RequireAuth muestra el cambio de contraseña.
  */
 export function crearQueryClient(): QueryClient {
   const alFallar = (error: unknown) => {
     if (error instanceof ApiError && error.esNoAutorizado) {
       cliente.setQueryData(CLAVE_SESION, null);
+    } else if (error instanceof ApiError && error.requiereCambioDeContrasena) {
+      cliente.invalidateQueries({ queryKey: CLAVE_SESION });
     }
   };
 

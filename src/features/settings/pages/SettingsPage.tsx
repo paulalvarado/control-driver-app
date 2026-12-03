@@ -23,6 +23,7 @@ import { Card, SectionTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Switch } from '@/components/ui/Switch';
 import { avisar } from '@/components/ui/Toaster';
+import { useSesion } from '@/features/auth/api';
 import { centavosATexto } from '@/features/transactions/lib/amount-input';
 import { fechaCompacta, haceCuanto } from '@/lib/dates';
 import { textoACentavos } from '@/lib/money';
@@ -58,6 +59,7 @@ const TIPOS_AVISO: { clave: string; titulo: string; descripcion: string }[] = [
  */
 export function SettingsPage() {
   const ajustes = useAjustes();
+  const esAdmin = useSesion().data?.role === 'admin';
   const guardar = useGuardarAjustes();
   const a = ajustes.data;
 
@@ -117,7 +119,8 @@ export function SettingsPage() {
           </Card>
         </section>
 
-        <SeccionRespaldos />
+        {/* Los respaldos son de la base completa (todos los conductores): solo el administrador. */}
+        {esAdmin && <SeccionRespaldos />}
       </div>
     </>
   );

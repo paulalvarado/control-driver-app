@@ -21,6 +21,8 @@ export const claves = {
   notificaciones: ['notifications'] as const,
   dispositivos: ['push-devices'] as const,
   reportes: ['reports'] as const,
+  usuarios: ['admin', 'users'] as const,
+  invitaciones: ['admin', 'invitations'] as const,
 };
 
 /**

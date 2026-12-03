@@ -15,6 +15,7 @@ export type CodigoErrorApi =
   | 'VALIDATION_ERROR'
   | 'UNAUTHORIZED'
   | 'FORBIDDEN'
+  | 'PASSWORD_CHANGE_REQUIRED'
   | 'NOT_FOUND'
   | 'CONFLICT'
   | 'TOO_MANY_REQUESTS'
@@ -36,6 +37,11 @@ export class ApiError extends Error {
   /** true si la sesión no es válida (la app debe volver al login). */
   get esNoAutorizado() {
     return this.status === 401;
+  }
+
+  /** true si el usuario entró con una contraseña temporal y debe cambiarla antes de seguir. */
+  get requiereCambioDeContrasena() {
+    return this.code === 'PASSWORD_CHANGE_REQUIRED';
   }
 }
 

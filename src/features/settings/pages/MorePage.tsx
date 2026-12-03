@@ -1,6 +1,6 @@
 /**
- * Menú "Más": instalación de la app (si corresponde), accesos a las secciones secundarias y
- * cierre de sesión.
+ * Menú "Más": cuenta del usuario, instalación de la app (si corresponde), accesos a las
+ * secciones secundarias (Conductores solo para el administrador) y cierre de sesión.
  */
 import {
   ArrowUpDown,
@@ -17,6 +17,8 @@ import {
   MonitorSmartphone,
   Settings,
   Tags,
+  UserRound,
+  Users,
   Wallet,
 } from 'lucide-react';
 import { m } from 'motion/react';
@@ -25,7 +27,8 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { variantesElemento, variantesEscalonadas } from '@/components/motion/variants';
 import { InstallCard } from '@/components/shared/InstallCard';
 import { Button } from '@/components/ui/Button';
-import { useCerrarSesion } from '@/features/auth/api';
+import { useCerrarSesion, useSesion } from '@/features/auth/api';
+import { nombreDe } from '@/features/auth/schemas';
 
 interface OpcionMenu {
   etiqueta: string;
@@ -35,10 +38,20 @@ interface OpcionMenu {
   ruta?: string;
   /** Fase del roadmap en la que se habilita (docs/10-roadmap.md). */
   fase: number;
+  /** Solo se muestra al administrador. */
+  soloAdmin?: boolean;
 }
 
 /** Secciones secundarias. Se irán habilitando según el roadmap (docs/10-roadmap.md). */
 const OPCIONES: OpcionMenu[] = [
+  {
+    etiqueta: 'Conductores',
+    descripcion: 'Invitar, activar y restablecer contraseñas',
+    icono: Users,
+    ruta: '/conductores',
+    fase: 6,
+    soloAdmin: true,
+  },
   {
     etiqueta: 'Tutoriales',
     descripcion: 'Recorridos guiados de cada pantalla',
@@ -75,7 +88,7 @@ const OPCIONES: OpcionMenu[] = [
   },
   {
     etiqueta: 'Ajustes',
-    descripcion: 'Comisión, avisos, notificaciones y respaldos',
+    descripcion: 'Comisión, avisos y notificaciones',
     icono: Settings,
     ruta: '/ajustes',
     fase: 1,
@@ -87,10 +100,27 @@ const OPCIONES: OpcionMenu[] = [
  */
 export function MorePage() {
   const cerrarSesion = useCerrarSesion();
+  const { data: sesion } = useSesion();
+  const opciones = OPCIONES.filter((o) => !o.soloAdmin || sesion?.role === 'admin');
 
   return (
     <>
       <PageHeader titulo="Más" />
+      {sesion && (
+        <Link
+          to="/cuenta"
+          className="mb-4 flex items-center gap-3 rounded-[20px] border border-borde bg-superficie px-4 py-3.5 transition-colors hover:bg-superficie-2"
+        >
+          <span className="flex size-10 items-center justify-center rounded-xl bg-acento/15 text-acento">
+            <UserRound className="size-5" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-semibold text-[15px]">{nombreDe(sesion)}</span>
+            <span className="block text-apagado text-xs">Mi cuenta · nombre y contraseña</span>
+          </span>
+          <ChevronRight className="size-4 text-apagado/60" aria-hidden="true" />
+        </Link>
+      )}
       <div className="mb-4 empty:hidden">
         <InstallCard />
       </div>
@@ -100,7 +130,7 @@ export function MorePage() {
         animate="visible"
         className="flex flex-col overflow-hidden rounded-[20px] border border-borde bg-superficie"
       >
-        {OPCIONES.map((opcion) => (
+        {opciones.map((opcion) => (
           <m.li key={opcion.etiqueta} variants={variantesElemento} className="border-borde not-last:border-b">
             <FilaMenu opcion={opcion} />
           </m.li>

@@ -1,12 +1,13 @@
 /**
- * Pantalla de inicio de sesión del administrador.
+ * Pantalla de inicio de sesión (administrador y conductores), con acceso al registro por
+ * invitación.
  */
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff, LogIn } from 'lucide-react';
 import { m, useAnimationControls } from 'motion/react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Navigate, useLocation, useNavigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { sacudida, variantesElemento, variantesEscalonadas } from '@/components/motion/variants';
 import { Logo } from '@/components/shared/Logo';
 import { Button } from '@/components/ui/Button';
@@ -119,6 +120,13 @@ export function LoginPage() {
             </Button>
           </m.form>
         </m.div>
+
+        <m.p variants={variantesElemento} className="text-center text-apagado text-sm">
+          ¿Tienes un código de invitación?{' '}
+          <Link to="/registro" className="font-medium text-acento">
+            Crea tu cuenta
+          </Link>
+        </m.p>
       </m.div>
     </main>
   );

@@ -25,12 +25,15 @@ App de Control Driver: React + Vite + Tailwind + Motion, PWA con `vite-plugin-pw
 
 | Ruta | Pantalla |
 |------|----------|
+| `/login`, `/registro` | Inicio de sesión y registro con código (`/registro?codigo=ABCD-EFGH`) |
+| `/cuenta` | Mi cuenta: nombre visible y cambio de contraseña |
+| `/conductores` | Solo admin: conductores (activar/desactivar, contraseña temporal) e invitaciones (crear, compartir, revocar) |
 | `/` | Inicio: anillos de metas, ganancia neta de hoy, efectivo, saldo inDriver, recarga rápida, mes y últimos movimientos |
 | `/movimientos` | Lista con filtros |
 | `/metas` | Anillos, meta del mes, días de trabajo y explicación del cálculo |
 | `/mas` | Menú (las secciones de fases futuras aparecen deshabilitadas) |
 | `/cuentas`, `/cuentas/:id` | Cuentas y arqueo de saldo |
-| `/ajustes`, `/ajustes/categorias` | Comisión, notificaciones, avisos, respaldos y categorías (ámbito trabajo/personal) |
+| `/ajustes`, `/ajustes/categorias` | Comisión, notificaciones, avisos, respaldos (solo admin) y categorías (ámbito trabajo/personal) |
 | `/jornada`, `/jornada/:clientId` | Modo trabajo (GPS, viajes) y resumen de jornada con recorrido |
 | `/viajes` | Viajes del mes (corregir/eliminar) |
 | `/mapa` | Mapa en vivo (SSE) |
