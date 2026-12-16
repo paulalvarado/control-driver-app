@@ -40,6 +40,18 @@ jobs:
           npm ci --no-audit --no-fund
           npm run build
 
+      # google-services.json no está en el repo: viene del secreto GOOGLE_SERVICES_JSON (en base64).
+      # Sin él el APK se construye igual, pero sin notificaciones push nativas.
+      - name: Configuración de Firebase
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" | base64 -d > android/app/google-services.json
+          else
+            echo "::warning::Falta el secreto GOOGLE_SERVICES_JSON: el APK no tendrá notificaciones push."
+          fi
+
       - name: Sincronizar Capacitor
         run: npx cap sync android
 

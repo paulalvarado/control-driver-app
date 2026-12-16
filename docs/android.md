@@ -6,7 +6,7 @@ La app de Android es un shell nativo de Capacitor que **carga la app desplegada*
 |-------|----------|
 | `@capacitor-community/background-geolocation` | GPS con la pantalla apagada (servicio en primer plano con notificación fija), solo con el modo trabajo encendido |
 | `CapacitorHttp` (en `@capacitor/core`) | Envío de puntos GPS por HTTP nativo: Android frena las peticiones del WebView tras ~5 min en segundo plano |
-| `@capacitor-firebase/messaging` | Notificaciones push nativas (proyecto Firebase `control-driver-cd26`, `android/app/google-services.json`) |
+| `@capacitor-firebase/messaging` | Notificaciones push nativas. Necesita `android/app/google-services.json`, que no está en el repo: en local se descarga de la consola de Firebase y en GitHub Actions sale del secreto `GOOGLE_SERVICES_JSON` (el archivo en base64) |
 | `@capacitor/haptics`, `@capacitor/network`, `@capacitor/app` | Vibración, reconexión y vuelta a primer plano |
 
 Como el shell carga la web desplegada, **un push a `main` actualiza también el teléfono**. Solo hace falta un APK nuevo si cambian plugins, permisos o íconos.
@@ -27,7 +27,7 @@ Como el shell carga la web desplegada, **un push a `main` actualiza también el 
   ```
   También se puede lanzar a mano desde la pestaña Actions.
 - Con los secretos `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` y `ANDROID_KEY_PASSWORD` genera un **APK de release firmado**. Sin ellos genera un APK de depuración (sirve para probar, pero no se puede actualizar encima de uno de release).
-- El keystore vive **fuera del repo**, en `C:\mis-proyectos\control-driver\android-keystore\` (`control-driver.jks` + `claves.env`). Guarda una copia segura: sin él no se pueden publicar actualizaciones con la misma firma. `cargar-secretos.ps1` lo sube a GitHub.
+- El keystore (`control-driver.jks`) y sus contraseñas viven **fuera del repo** y solo se cargan como secretos de GitHub (`ANDROID_KEYSTORE_*`). Guarda una copia segura: sin él no se pueden publicar actualizaciones con la misma firma.
 
 ## Desarrollo con el teléfono
 

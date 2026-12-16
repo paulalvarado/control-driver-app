@@ -1,6 +1,6 @@
 # control-driver-app — documentación
 
-App de Control Driver: React + Vite + Tailwind + Motion, PWA con `vite-plugin-pwa` (`injectManifest`). Base copiada de `financial-control-app` (diseño B · Noche y sistema de animaciones). La documentación general está en [../../docs](../../docs/README.md).
+App de Control Driver: React + Vite + Tailwind + Motion, PWA con `vite-plugin-pwa` (`injectManifest`). Base copiada de `financial-control-app` (diseño B · Noche y sistema de animaciones). La documentación general está en [control-driver-api/docs/general](https://github.com/paulalvarado/control-driver-api/blob/main/docs/general/README.md).
 
 ## Comandos (Node/npm de la PC)
 

@@ -4,3 +4,6 @@ dev-dist/
 .env
 *.log
 *.tsbuildinfo
+
+# Configuración de Firebase para Android: no se versiona (en CI sale del secreto GOOGLE_SERVICES_JSON)
+android/app/google-services.json
